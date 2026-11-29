@@ -78,7 +78,7 @@ Run once per PC. Adjust the paths in the first block if your folders differ.
 ```powershell
 # Paths used by every command below
 $T="C:\FiF Project\Tools\TempestStudio\1.0.0-alpha.10"; $C="$T\tempest-cli.exe"
-$G="D:\SteamLibrary\steamapps\common\Paladins"
+$G="C:\Program Files (x86)\Steam\steamapps\common\Paladins"
 $M="C:\FiF Project\Mods\Paladins-8.1\Mods\Paladins-SmartCounter-8.1"
 $K="$env:USERPROFILE\.tempest-keys\machi-konno-v2"   # signing key, kept OUTSIDE the repository
 

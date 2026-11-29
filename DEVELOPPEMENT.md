@@ -209,7 +209,7 @@ Les tests hors jeu valident la logique sur des objets simulés. Les points suiva
 ```powershell
 $T = "C:\FiF Project\Tools\TempestStudio\1.0.0-alpha.10"
 $M = "C:\FiF Project\Mods\Paladins-8.1\Mods\Paladins-SmartCounter-8.1"
-$G = "D:\SteamLibrary\steamapps\common\Paladins"
+$G = "C:\Program Files (x86)\Steam\steamapps\common\Paladins"
 $K = "$env:USERPROFILE\.tempest-keys\machi-konno-v2"
 $P = "$M\dist\Paladins-SmartCounter-8.1-0.7.0.tempest"
 & "$T\tempest-cli.exe" mod fingerprint "$K.pub"          # doit afficher 80AD2C078946FE3019DB48BCE76DD8DAD1490829

@@ -7,7 +7,7 @@
 param([string]$Dll = $env:PALADINS_LUA51)
 $ErrorActionPreference = 'Stop'
 
-if (-not $Dll) { $Dll = 'D:\SteamLibrary\steamapps\common\Paladins\Binaries\Win32\Lua51.dll' }
+if (-not $Dll) { $Dll = 'C:\Program Files (x86)\Steam\steamapps\common\Paladins\Binaries\Win32\Lua51.dll' }
 if (-not (Test-Path $Dll)) { Write-Error "Lua51.dll not found: $Dll (pass -Dll or set PALADINS_LUA51)" }
 
 if ([IntPtr]::Size -ne 4) {
