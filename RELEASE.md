@@ -9,7 +9,7 @@ How to ship a new version to **GitHub Releases** and the **Tempest mod repositor
 |---|---|
 | Mod ID | `paladins-smartcounter-81`: **never change it**, so updates replace the installed version |
 | Name | Counter & Shop Helper |
-| Current version | 0.7.0 |
+| Current version | 0.7.1 |
 | Author | Machi Konno (link: `Discord: machi.konno`) |
 | Kind | scripts (Lua), depends on `tempest-scripting>=1.1.0` (Game Data API) |
 | Compatibility | patch `8.1` (build 8.1.5839.0, "Wekono's Wake Hotfix 1", from `tempest-cli build identify`) |
@@ -77,7 +77,7 @@ Checked locally with `tempest-cli` 1.0.0, the Launcher's data and the public lis
 Run once per PC. Adjust the paths in the first block if your folders differ.
 ```powershell
 # Paths used by every command below
-$T="C:\FiF Project\Tools\TempestStudio\1.0.0-alpha.10"; $C="$T\tempest-cli.exe"
+$C="$env:LOCALAPPDATA\Programs\tempest-launcher-electron\resources\binaries\tempest.exe"   # the tool shipped with the Launcher: the repository refuses packages made by an older one
 $G="C:\Program Files (x86)\Steam\steamapps\common\Paladins"
 $M="C:\FiF Project\Mods\Paladins-8.1\Mods\Paladins-SmartCounter-8.1"
 $K="$env:USERPROFILE\.tempest-keys\machi-konno-v2"   # signing key, kept OUTSIDE the repository
@@ -146,6 +146,7 @@ After a game update, first re-export the game data (see `DEVELOPPEMENT.md`) and 
 ```powershell
 & $C mod fingerprint "$K.pub"                # must print 80AD2C078946FE3019DB48BCE76DD8DAD1490829
 & $C mod pack "$M\src" $P --key "$K.key"     # for an existing package: & $C mod sign $P --key "$K.key"
+& $C mod check $P                           # must print "Up to date." (mod format 3)
 & $C mod verify $P --game-path $G
 & $C mod install $G $P --replace --defer     # "can be installed; nothing was written" = OK
 ```

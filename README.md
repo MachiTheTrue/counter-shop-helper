@@ -73,7 +73,7 @@ Search for "Counter & Shop Helper" in the Launcher's mods and install it.
 ## Updates & changelog
 - **What changed:** [CHANGELOG.md](CHANGELOG.md), one section per version, newest first.
 - **Downloads:** [GitHub Releases](../../releases). Each `vX.Y.Z` tag has the signed `.tempest` package and that version's notes.
-- **Current version:** 0.7.0.
+- **Current version:** 0.7.1.
 
 ## Credits
 - **Made by Machi Konno** · Discord: `machi.konno`.

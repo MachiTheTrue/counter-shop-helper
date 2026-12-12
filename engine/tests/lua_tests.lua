@@ -1799,7 +1799,7 @@ local before = #app.T.logs
 MOCK.click = { [L.t("owned_diag")] = true }
 frames(app, "report pressed", 2)
 MOCK.click = {}
-check(logged("[smartcounter] report v0.7.0") == 1 and logged("report: items live (PRI.r_PlayerDevices + r_TempItems), owned Resilience=2") == 1,
+check(logged("[smartcounter] report v0.7.1") == 1 and logged("report: items live (PRI.r_PlayerDevices + r_TempItems), owned Resilience=2") == 1,
 	"one press: version, status and the items read, in the log")
 check(logged("client language FRA (lang.language INT), UI en (setting en)") == 1,
 	"the report says where the language comes from: the engine's FRA, lang.language()'s INT, the setting")
@@ -1810,7 +1810,7 @@ for _, x in ipairs(app.T.toasts) do
 end
 check(toasted, "a toast says where the report went")
 frames(app, "after the press", 4)
-check(logged("[smartcounter] report v0.7.0") == 1, "nothing more without a press")
+check(logged("[smartcounter] report v0.7.1") == 1, "nothing more without a press")
 app.T.press("Ctrl+J")
 -- a real loading after champion select still pauses, and says so once
 app = load_app({ tutorial_done = true, lang = "en" })

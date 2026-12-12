@@ -6,7 +6,7 @@ Notes techniques : architecture, sources des données, tests et validation en je
 |---|---|
 | Nom affiché | **Counter & Shop Helper** (dossier, id, nom des paquets, commande `smartcounter` et préfixe de log `[smartcounter]` inchangés) |
 | id | `paladins-smartcounter-81` |
-| Version | 0.7.0 (voir [CHANGELOG.md](CHANGELOG.md)) |
+| Version | 0.7.1 (voir [CHANGELOG.md](CHANGELOG.md)) |
 | Auteur | Machi Konno (Discord : machi.konno) |
 | Type | Mod Lua (dépend de `tempest-scripting>=1.1.0` : API Game Data `assembly` / `lang`) + moteur Python hors jeu (`engine\`) |
 | Signature | clé `machi-konno-v2`, empreinte `80AD2C078946FE3019DB48BCE76DD8DAD1490829` (la clé privée reste dans `%USERPROFILE%\.tempest-keys\`) |
@@ -170,8 +170,8 @@ python -I -B -X utf8 predictor.py Lian Fernando Makoa Grohk --phase mid --mode t
 
 ## À valider en jeu
 Les tests hors jeu valident la logique sur des objets simulés. Les points suivants dépendent du vrai jeu :
-1. `%TEMP%\tempest-scripting.log` : `[smartcounter] loaded v0.7.0 …` puis `fonts latin (queue): 6/6 loaded …`, sans `draw error`.
-2. **Données du jeu** (`assembly`, `lang`, Tempest Scripting 1.1.0) : dans le journal, `[smartcounter] loaded v0.7.0 …` sans `game data unavailable`. Le bouton de rapport (onglet Partie) écrit `report: game data 59 champions, 20 items, max rank 3; texts INT (names INT) …`. Les noms du menu Partie sont ceux du jeu dans la langue affichée (anglais du jeu sur une interface anglaise, même sur un client français).
+1. `%TEMP%\tempest-scripting.log` : `[smartcounter] loaded v0.7.1 …` puis `fonts latin (queue): 6/6 loaded …`, sans `draw error`.
+2. **Données du jeu** (`assembly`, `lang`, Tempest Scripting 1.1.0) : dans le journal, `[smartcounter] loaded v0.7.1 …` sans `game data unavailable`. Le bouton de rapport (onglet Partie) écrit `report: game data 59 champions, 20 items, max rank 3; texts INT (names INT) …`. Les noms du menu Partie sont ceux du jeu dans la langue affichée (anglais du jeu sur une interface anglaise, même sur un client français).
 3. **Langue Auto** (`Object.GetLanguage()` du moteur) : sur un client français (langue du jeu Steam = français), l'interface du mod passe en français. Le rapport écrit `client language FRA (lang.language INT), UI fr (setting auto)`.
 4. **Détection** (`GetBotId`, `GetTaskForceNumber`) : la ligne d'état de l'onglet Partie affiche « toi : … » en sélection, puis « n ennemi(s) vu(s) » en partie, et le mode (Siège sur `sg_*`). Le rapport écrit une ligne `report: game info …, my team …, players TgPawn_Buck bot 2147 tf 1 = Buck (enemy); …` : la charge du Siège et les illusions y sont sans champion.
 5. **Objets** (`r_PlayerDevices` + `r_TempItems`) — journal `%TEMP%\tempest-scripting.log` : une ligne `status: ...` à chaque changement d'état, `items: live from the game (PRI.r_PlayerDevices + r_TempItems)` quand la lecture marche, puis une ligne `[smartcounter] items [PRI]: Resilience=2 (shop rank 2)` par achat / amélioration / vente (rien à chaque seconde, aucun « has no property »). Sur une carte d'entraînement, les objets sont lus aussi. Après un achat, l'onglet Partie affiche « Lus en direct depuis le jeu (PRI.r_PlayerDevices + r_TempItems) » et le rang monte dans la seconde quand on améliore l'objet (I → II → III, comme les pastilles du tableau des scores ; jamais « I/II ») ; un objet vendu disparaît. Sinon, la grille manuelle s'affiche : relever ce cas avec le bouton de rapport de l'onglet Partie (Ctrl+J). En mourant, les objets doivent rester affichés. Pour le détail brut, la sonde de dev **SmartCounter-LiveCheck-8.1** (hors paquet, jamais publiée).
@@ -207,17 +207,18 @@ Les tests hors jeu valident la logique sur des objets simulés. Les points suiva
 
 ## Empaqueter, signer, vérifier, installer
 ```powershell
-$T = "C:\FiF Project\Tools\TempestStudio\1.0.0-alpha.10"
+$C = "$env:LOCALAPPDATA\Programs\tempest-launcher-electron\resources\binaries\tempest.exe"   # outil du Launcher : Tempest refuse un paquet fait avec un outil ancien
 $M = "C:\FiF Project\Mods\Paladins-8.1\Mods\Paladins-SmartCounter-8.1"
 $G = "C:\Program Files (x86)\Steam\steamapps\common\Paladins"
 $K = "$env:USERPROFILE\.tempest-keys\machi-konno-v2"
-$P = "$M\dist\Paladins-SmartCounter-8.1-0.7.0.tempest"
-& "$T\tempest-cli.exe" mod fingerprint "$K.pub"          # doit afficher 80AD2C078946FE3019DB48BCE76DD8DAD1490829
-& "$T\tempest-cli.exe" mod pack   "$M\src" $P --key "$K.key"
-& "$T\tempest-cli.exe" mod verify $P --game-path $G
-& "$T\tempest-cli.exe" mod install $G tempest-scripting --replace   # Tempest Scripting 1.1.0 (API Game Data), depuis le dépôt
-& "$T\tempest-cli.exe" mod install $G $P --replace --defer   # vérification à blanc
-& "$T\tempest-cli.exe" mod install $G $P --replace           # installation réelle
+$P = "$M\dist\Paladins-SmartCounter-8.1-0.7.1.tempest"
+& $C mod fingerprint "$K.pub"          # doit afficher 80AD2C078946FE3019DB48BCE76DD8DAD1490829
+& $C mod pack   "$M\src" $P --key "$K.key"
+& $C mod check  $P                        # doit dire « Up to date »
+& $C mod verify $P --game-path $G
+& $C mod install $G tempest-scripting --replace   # Tempest Scripting 1.1.0 (API Game Data), depuis le dépôt
+& $C mod install $G $P --replace --defer   # vérification à blanc
+& $C mod install $G $P --replace           # installation réelle
 ```
 - Pour une mise à jour : numéro choisi selon la section « Versioning » de `RELEASE.md` (MAJOR.MINOR.PATCH, un seul pas après le dernier tag), écrit partout où il figure (`src\manifest.toml`, `VERSION` dans `main.lua`, section en tête de `CHANGELOG.md`, versions affichées dans `README.md` / `RELEASE.md` / ce fichier, ligne `report vX.Y.Z` des tests), vérifié par `check-version.ps1 X.Y.Z`, puis tests et réempaquetage.
 

@@ -21,7 +21,7 @@
 -- signature string, a few widgets; detection and item reading are throttled in their modules.
 -- Made by Machi Konno  ·  Discord: machi.konno
 
-local VERSION = "0.7.0"
+local VERSION = "0.7.1"
 local AUTHOR, DISCORD = "Machi Konno", "machi.konno"
 
 local function log(fmt, ...)

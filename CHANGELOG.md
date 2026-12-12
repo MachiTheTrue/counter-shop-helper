@@ -4,6 +4,9 @@ Target game build: **8.1.5839.0** (Wekono's Wake Hotfix 1). Author: **Machi Konn
 
 One `## X.Y.Z — YYYY-MM-DD` section per version, newest first. Each section is used as-is as the notes of the matching GitHub Release (`vX.Y.Z`); see [RELEASE.md](RELEASE.md). The mod was called "SmartCounter" before 0.6.1, so older entries use that name.
 
+## 0.7.1 — 2026-12-12
+Package rebuilt in Tempest's current mod format (format 3), which the mod repository now requires. No change to what the mod does: apart from the version number, its scripts are the ones of 0.7.0.
+
 ## 0.7.0 — 2026-11-26
 Rework after the 0.6.2 QC review: game facts read live from the game and from its own data files through Tempest's Game Data API, no game stats or text in the package, the documented Tempest API used directly, less code to review. The live fields were checked first in a real 8.1 session (lobby, champion select, TDM, Siege) with a separate dev-only probe that is never published.
 
