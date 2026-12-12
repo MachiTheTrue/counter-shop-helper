@@ -6,7 +6,7 @@
 
 <p align="center">
   A Lua mod for <b>Paladins 8.1</b> (Wekono's Wake, build 8.1.5839.0) · by <b>Machi Konno</b> · Discord: <code>machi.konno</code><br>
-  Requires <b>Tempest Scripting</b> 1.1.0 or later · <a href="../../releases">Download</a> · <a href="CHANGELOG.md">Changelog</a>
+  Requires <b>Tempest Scripting</b> 1.1.0 or later · <a href="../../releases">Download</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="LICENSE">License</a>
 </p>
 
 > 🇫🇷 **En français :** le mod est entièrement traduit en jeu (8 langues, dont le français). Les notes techniques sont en français dans [DEVELOPPEMENT.md](DEVELOPPEMENT.md).
@@ -77,6 +77,7 @@ Search for "Counter & Shop Helper" in the Launcher's mods and install it.
 
 ## Credits
 - **Made by Machi Konno** · Discord: `machi.konno`.
+- **License:** the mod's own code and artwork are released under the [MIT License](LICENSE).
 - **Paladins** and its names and game data belong to **Hi-Rez Studios**. This is an unofficial fan mod, not affiliated with or endorsed by Hi-Rez Studios. The mod ships no game art and no game text: names are read from the running game.
 - Built on **Tempest** and **Tempest Scripting** by LowRez Studio.
 - The mod logo is original artwork.
